@@ -100,7 +100,7 @@ pub struct NativePlsqlDevApi {
             index: c_int,
             name: *mut c_char,
             object_type: *mut c_char,
-        ) -> c_void,
+        ),
     >,
     ide_first_selected_object: MaybeUninit<
         extern "C" fn(
@@ -125,7 +125,7 @@ pub struct NativePlsqlDevApi {
             object_name: *const c_char,
         ) -> *mut c_char,
     >,
-    ide_debug_log: MaybeUninit<extern "C" fn(*const c_char) -> c_void>,
+    ide_debug_log: MaybeUninit<extern "C" fn(*const c_char)>,
     ide_plugin_setting: MaybeUninit<
         extern "C" fn(plugin_id: c_int, setting: *const c_char, value: *const c_char) -> bool,
     >,
