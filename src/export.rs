@@ -56,7 +56,9 @@ impl ExportData {
         for d in &self.data {
             result = result + "|";
             for cell in d {
-                result = result + cell + "|";
+                // Jira interprets adjacent pipes as a header separator.
+                result.push_str(if cell.is_empty() { " " } else { cell });
+                result.push('|');
             }
             result = result + "\n";
         }
@@ -162,6 +164,24 @@ mod tests {
     // Create a vector from string literals, i.e. vec_of_strings!["a", "b", "c"]
     macro_rules! vec_of_strings {
       ($($x:expr),*) => (vec![$($x.to_string()),*]);
+    }
+
+    #[test]
+    fn empty_data_cells_should_not_create_wiki_headers() {
+        let mut export_data = ExportData::new();
+        export_data.headers = vec_of_strings!["PK", "VAL1", "VAL2"];
+        export_data.data = vec![
+            vec_of_strings!["1", "1a", "1b"],
+            vec_of_strings!["2", "2a", ""],
+            vec_of_strings!["3", "", "3b"],
+            vec_of_strings!["4", "", ""],
+            vec_of_strings!["", "  ", "NULL"],
+        ];
+
+        assert_eq!(
+            "||PK||VAL1||VAL2||\n|1|1a|1b|\n|2|2a| |\n|3| |3b|\n|4| | |\n| |  |NULL|\n",
+            export_data.to_string()
+        );
     }
 
     #[test]
