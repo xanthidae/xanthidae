@@ -95,12 +95,7 @@ pub struct NativePlsqlDevApi {
     ide_get_text: MaybeUninit<extern "C" fn() -> *mut c_char>,
     ide_get_selected_text: MaybeUninit<extern "C" fn() -> *mut c_char>,
     ide_create_popup_item: MaybeUninit<
-        extern "C" fn(
-            id: c_int,
-            index: c_int,
-            name: *mut c_char,
-            object_type: *mut c_char,
-        ),
+        extern "C" fn(id: c_int, index: c_int, name: *mut c_char, object_type: *mut c_char),
     >,
     ide_first_selected_object: MaybeUninit<
         extern "C" fn(
