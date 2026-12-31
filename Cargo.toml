@@ -1,6 +1,6 @@
 [package]
 name = "xanthidae"
-version = "1.0.2"
+version = "1.0.3"
 authors = ["Marco Erdmann", "Anne von Raven", "Frank Schmitt"]
 publish = false
 edition = "2021"
